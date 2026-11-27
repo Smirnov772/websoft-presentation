@@ -1708,24 +1708,32 @@ WS-PORTAL-2026-001.
 
       let current = 0;
 
-      function show(n) {
-        current = Math.max(0, Math.min(slides.length - 1, n));
 
-        slides.forEach((slide, index) => {
-          slide.classList.toggle("active", index === current);
+function show(n) {
+  current = Math.max(0, Math.min(slides.length - 1, n));
 
-          // При переключении возвращаем новый слайд к началу
-          if (index === current) {
-            slide.scrollTop = 0;
-          }
-        });
+  slides.forEach((slide, index) => {
+    slide.classList.toggle("active", index === current);
 
-        document.getElementById("counter").textContent =
-          current + 1 + " / " + slides.length;
+    if (index === current) {
+      // Сбрасываем прокрутку самого слайда
+      slide.scrollTop = 0;
+    }
+  });
 
-        document.getElementById("progress").style.width =
-          ((current + 1) / slides.length) * 100 + "%";
-      }
+  // Сбрасываем прокрутку страницы на телефоне
+  window.scrollTo({
+    top: 0,
+    left: 0,
+    behavior: "instant"
+  });
+
+  document.getElementById("counter").textContent =
+    current + 1 + " / " + slides.length;
+
+  document.getElementById("progress").style.width =
+    ((current + 1) / slides.length) * 100 + "%";
+}
 
       function move(step) {
         show(current + step);
